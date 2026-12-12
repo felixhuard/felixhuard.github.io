@@ -1,0 +1,305 @@
+---
+title: "Le Mirage de l'extrême-droite Patriote"
+author: "Félix Huard"
+date: "2026-12-11"
+lang: fr
+language: 
+  title-block-author-single: "Auteur"
+  title-block-published: "Date"
+toc: true
+appendix-style: none
+bibliography: references.bib
+nocite: |
+  @* 
+format:
+  html:
+    theme: cyborg
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    theme:
+      version: 5
+      bootswatch: cyborg
+---
+```{css, echo=FALSE}
+p {
+  text-align: justify;
+}
+
+.csl-entry {
+  margin-bottom: 1em;
+}
+```
+---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+# 1. Question de recherche et hypothèse
+
+## 1.2 Question de recherche
+
+***Existe-t-il un attachement émotionnel à la nation plus grand dans les pays qui ont le plus voté pour l'extrême-droite ?***
+
+## 1.3 Brève revue de la littérature
+
+Le lien entre l'extrême-droite et le nationalisme est clair. La littérature produite sur l'étude des matrices idéologiques d'extrême-droite placent le nationalisme comme concept fondateur du courant, et central à ses différentes déclinaisons. En Europe, les différents partis d'extrême-droite ayant connu une ascensoin récente dans plusieurs pays du continent partagent certains attributs, comme le populisme, mais ils mettent surtout de l'avant des programmes sociaux-économiques et des politiques publiques axées autour de la « préférence nationale » [@halikiopoulou_what_2019].
+
+Une telle mise de l'avant de la question nationale par les partis d'extrême-droite européens répondrait à des griefs culturels d'une certaine partie de l'électorat, qui se perçoit comme perdante dans une nouvelle configuration de l'espace social [@halikiopoulou_what_2019]. Un autre pan de la littérature explore la place des émotions dans les partis d'extrême-droite. Ces études nous apprennent que des émotions comme la colère et la peur constituent des motivations centrales pour le vote en faveur ou contre un parti d'extrême droite [@vasilopoulos_fear_2019]. Ce rôle proéminant des émotions dans le vote d'extrême-droite s'explique notamment par des processus psychologiques, qui lient instinctivement la peur au déclenchement de comportements autoritaires [@marcus_applying_2019]. L'omniprésence de la nation dans l'idéologie d'extrême-droite et la relation particulière qu'elle entretient avec les émotions nous pousse à croire que c'est deux variables peuvent s'influencer mutuellement. 
+
+Les éléments tirés de cette revue de littérature renforce l'idée que les électeurs d'extrême-droite pourraient être caractérisés par ayant un lien émotionnel avec la nation, peu importe la manière dont ce lien s'articule. Nous pourrions donc nous attendre à ce que les pays qui votent le plus pour l'extrême-droite, ont une population particulièrement attachée à leur pays.  
+
+## 1.4 Hypothèse
+
+À partir de ces constats, nous pouvons décliner l'hypothèse suivante : 
+
+**Les pays dans lesquels l'attachement émotionel à la nation est le plus fort votent plus pour l'extrême droite.**
+
+## 1.5 Outils utilisés pour cette étape
+
+| Nom de l'outil | Rôle et justification |
+|----------------|-----------------------|
+| **Google Scholar** |L'outil a été utilisé pour effectuer un repérage préliminaire pour la revue de littérature. L'objectif était de repérer les principaux articles du champ, et de s'assurer qu'ils étaient disponibles avec les accès fournis par l'université.|
+| **Consensus** | L'outil a été utilisé afin de valider la pertinence des textes choisis sur Google Scholar. Cet outil nous a permis de valider rapidement le contenu des articles en plus de valider leur popularité dans le champ. Nous avons aussi pu retenir un texte pertinent pour la revue de littérature que nous n'avions pas repéré sur Google Scholar.|
+| **Zotero** | L'outil a été utilisé pour organiser facilement et rapidement les références. Il nous est notamment utile pour produire la biliographie et l'inclure au fichier Markdown.|
+
+# 2. Collecte de données
+
+Pour répondre à la question de recherhe, nous avons déployé une stratégie empirique articulant trois principaux jeux de données. Les références seront évidemment disponibles dans la bibliogrpahie.
+
+1. **European Social Survey Data portal - ESS 11 v4.2**
+  - Nous avons sélectionné la dernière version de ce sondage puisqu'elle pose la question suivante : « *How emotionally attached do you feel to [country]?* ». Cette question nous permet de mesurer l'attachement émotionnel envers le pays d'origine sur une échelle de 0 à 10, une donnée que nous allons croiser avec les résultats électoraux nationaux. Ce jeu de données a aussi été retenu puisqu'il est gratuit et fiable puisqu'il compile les réponses de 49 865 répondants à travers toute l'Europe. 
+
+2. **ParlGov 2024 - election_view**
+  - Ce jeu de données nous offre les résultats détaillés des élections nationales de plusieurs pays du monde. Ce faisant, il nous permet de recueillir le score de tous les partis lors des élections récentes dans les pays européens qui nous intéressent. Le jeu de données a aussi été choisi puisqu'il est disponible gratuitement sur le Harvard Dataverse. 
+
+3. **PopuList 4.0**
+  - Finalement, ce jeu de données identifie les principaux partis populistes d'extrême-droite en Europe depuis 1989. Il les catégorise ainsi à partir de critères explicites et recueille les parts de votes en pourcentage qu'ils ont récolté au fil des ans. Notamment en raison de son travail de catégorisation, ce jeu de données permettra à Claude de filtrer quels partis retenir dans le jeu de données ParlGov. De plus, ce jeu de données est aussi gratuit, mis à jour et facilement accessible sur le site web qui porte le même nom.
+
+## 2.1 Stratégie empirique résumée
+À l'aide des jeux de donnéeset des capacités de codage de Claude, nous avons principalement cherché à identifier : les pays dans lesquels l'extrême-droite a récolté le plus de votes et le score moyen de ces pays à la question posée dans **ESS11** sur l'attachement émotionnel au pays.
+
+Ensuite, Claude a reccueilli le score des 5 pays dans lesquels l'extrême-droite a reçu le plus de votes et le score des 5 pays qui sont le plus proche de la moyenne européenne pour la même statistique. Par la suite, Claude est allé recueillir les scores des pays retenus avant de les croiser dans le graphique présenté plus bas. Alors que les données principales se trouvaient dans les jeux de données **ESS11** et **election_view**, les données de **PopuList 4.0** ont permis d'identifier les partis d'extrême-droite et ainsi faire un filtrage dans la sélection des pays.
+
+Afin de maximiser la comparatibilité des données, nous avons agencé les différents jeux de données en sélectionnant les données pour l'année 2023, qui est l'année la plus récente dont les données sont disponibles dans les trois jeux de données.
+
+# 3. Analyse et visualisation des données
+
+## 3.1 Présentation des outils 
+
+Pour visualiser nos données, nous avons utilisé trois principaux outils : La **Tidyverse**,**Positron** et **Claude**.
+
+|Nom de l'outil| Rôle et justification |
+|--------------|-----------------------|
+| **Tidyverse** | Plusieurs packages de la Tidyverse ont été utilisés afin de traiter nos jeux de données et visualiser ces dernières. Plus particulièrement, ggplot2 a été utilisé afin de visualiser nos données dans un graphique. Nous avons choisi la Tidyverse puisque beaucoup des packages qui la composent ont été abordés dans le cadre du cours, ce qui a permis d'assurer une compréhension du code et une meilleure résolution des problèmes.|
+|**Positron**| Cette interface a été retenue afin de coder ce document, l'ajouter ou site web et pour modifier le code R du graphique. Positron a été choisi puisque nous avons vu la plateforme en cours et nous sommes familiarisé avec cette dernière tout au long de la session. De plus, Positron offre un interface simple d'utilisation et permet d'ajouter des extensions facilement si le besoin se présente.|
+|**Claude**| Le modèle Opus 5.5 de Claude a été utilisé pour produire une première itération du code R du graphique. Cet outil a été utilisé afin de faciliter le traitement des gros jeux de données avec lesquels nous travaillons, et pour produire la visualisation la plus efficace possible. Les instructions fournies au modèle nous ont permis de contrôler la complexité du code produit, afin de s'assurer une capacité de contrôle de travail de Claude, malgré notre niveau de débutant. Le code produit a donc été entièrement révisé et validé, et a été retouché manuellement par endroits. Claude a aussi aidé à réfléchir la stratégie empirique à partir d'une idée originale.
+
+## 3.2 Présentation des résultats et visualisations
+
+<!-- Présentez vos résultats. Les graphiques produits par le code s'afficheront ici au rendu. -->
+
+```{r visualisation, echo= FALSE, results = "hide"}
+
+library(tidyverse)
+setwd("c:/Users/huard/OneDrive/Bureau/felixhuard.github.io/projet_session/data")
+
+pays <- tribble(
+  ~code_parlgov, ~code_ess, ~nom,
+  "AUT", "AT", "Autriche",
+  "BEL", "BE", "Belgique",
+  "BGR", "BG", "Bulgarie",
+  "CHE", "CH", "Suisse",
+  "CYP", "CY", "Chypre",
+  "DEU", "DE", "Allemagne",
+  "EST", "EE", "Estonie",
+  "ESP", "ES", "Espagne",
+  "FIN", "FI", "Finlande",
+  "FRA", "FR", "France",
+  "GBR", "GB", "Royaume-Uni",
+  "GRC", "GR", "Grèce",
+  "HRV", "HR", "Croatie",
+  "HUN", "HU", "Hongrie",
+  "IRL", "IE", "Irlande",
+  "ISL", "IS", "Islande",
+  "ITA", "IT", "Italie",
+  "LTU", "LT", "Lituanie",
+  "LVA", "LV", "Lettonie",
+  "NLD", "NL", "Pays-Bas",
+  "NOR", "NO", "Norvège",
+  "POL", "PL", "Pologne",
+  "PRT", "PT", "Portugal",
+  "SWE", "SE", "Suède",
+  "SVN", "SI", "Slovénie",
+  "SVK", "SK", "Slovaquie"
+)
+
+populist <- read_delim("The_PopuList_4.0.csv", delim = ";", na = "")
+
+extreme_droite <- populist |>
+  filter(farright == 1) |>                        
+  filter(farright_startnobl <= 2023,              
+         farright_endnobl >= 2023) |>             
+  select(party_name_short, parlgov_id)
+
+extreme_droite <- extreme_droite |>
+  add_row(party_name_short = "Fidesz-KDNP", parlgov_id = 437) |>
+  add_row(party_name_short = "Reconquête",  parlgov_id = 2860) |>
+  add_row(party_name_short = "Spartiates",  parlgov_id = 2902) |>
+  add_row(party_name_short = "Niki",        parlgov_id = 2901)
+
+
+
+elections <- read_csv("view_election.csv")
+
+date_limite <- as.Date("2023-06-30")
+
+legislatives <- elections |>
+  filter(election_type == "parliament") |>
+  filter(election_date <= date_limite) |>
+  filter(country_name_short %in% pays$code_parlgov)
+
+derniere_election <- legislatives |>
+  group_by(country_name_short) |>
+  filter(election_date == max(election_date)) |>
+  ungroup()
+
+score_par_pays <- derniere_election |>
+  filter(party_id %in% extreme_droite$parlgov_id) |>
+  group_by(country_name_short) |>
+  summarise(vote_extreme_droite = sum(vote_share, na.rm = TRUE))
+
+pays <- pays |>
+  left_join(score_par_pays, by = c("code_parlgov" = "country_name_short")) |>
+  mutate(vote_extreme_droite = replace_na(vote_extreme_droite, 0))
+
+print(pays |> arrange(desc(vote_extreme_droite)), n = 30)
+
+moyenne <- mean(pays$vote_extreme_droite)
+print(moyenne)
+
+top5 <- pays |>
+  slice_max(vote_extreme_droite, n = 5) |>
+  mutate(groupe = "Vote d'extrême droite le plus élevé")
+
+moyens5 <- pays |>
+  filter(!code_ess %in% top5$code_ess) |>
+  mutate(distance = abs(vote_extreme_droite - moyenne)) |>
+  slice_min(distance, n = 5) |>
+  select(-distance) |>
+  mutate(groupe = "Vote d'extrême droite dans la moyenne")
+
+selection <- bind_rows(top5, moyens5)
+print(selection)
+
+lignes <- read_lines("ESS11e04_2.csv")
+lignes <- str_remove_all(lignes, '^"|"$')     
+lignes <- str_replace_all(lignes, '""', '"') 
+ess <- read_csv(I(lignes), guess_max = 60000)
+
+attachement <- ess |>
+  filter(cntry %in% selection$code_ess) |>
+  filter(atchctr <= 10) |>
+  filter(ctzcntr == 1) |>
+  group_by(cntry) |>
+  summarise(attachement_moyen = weighted.mean(atchctr, w = anweight),
+            nb_repondants = n())
+
+
+resultats <- selection |>
+  left_join(attachement, by = c("code_ess" = "cntry"))
+
+print(resultats)
+
+moyennes_groupes <- resultats |>
+  group_by(groupe) |>
+  summarise(attachement_groupe = mean(attachement_moyen))
+
+print(moyennes_groupes)
+
+moyenne_haute   <- moyennes_groupes |> filter(groupe == "Vote d'extrême droite le plus élevé")
+moyenne_moyenne <- moyennes_groupes |> filter(groupe == "Vote d'extrême droite dans la moyenne")
+
+#sous_titre <- paste0(
+ # "Attachement émotionnel moyen au pays (de 0 à 10).\nMoyenne des groupes : ",
+  #format(round(moyenne_haute$attachement_groupe, 1), decimal.mark = ","),
+  #" (vote d'extrême droite le plus élevé) contre ",
+  #format(round(moyenne_moyenne$attachement_groupe, 1), decimal.mark = ","),
+  #" (dans la moyenne)."
+#)
+
+couleurs <- c("Vote d'extrême droite le plus élevé"   = "#1b0976",
+              "Vote d'extrême droite dans la moyenne" = "#ce6916")
+
+graphique <- ggplot(resultats,
+                    aes(x = attachement_moyen,
+                        y = reorder(nom, attachement_moyen),  # pays triés
+                        fill = groupe)) +
+  
+  geom_col(width = 0.7) +
+  
+  geom_text(aes(label = format(round(attachement_moyen, 1), decimal.mark = ",")),
+            hjust = -0.2, size = 3.5) +
+  scale_fill_manual(values = couleurs) +
+  scale_x_continuous(limits = c(0, 10), breaks = 0:10) +
+  labs(
+    title = "Attachement émotionnel au pays et vote pour l'extrême droite à l'échelle nationale",
+    subtitle ="",
+    x = "Attachement émotionnel moyen au pays (0 = pas du tout, 10 = très attaché·e)",
+    y = NULL,
+    fill = NULL,
+    caption = "Sources : ESS Round 11 ; PopuList 4.0 ; ParlGov."
+  ) +
+  theme_minimal() +
+  theme(legend.position = "top",
+        legend.justification = "left",
+        plot.title.position = "plot",
+        plot.title = element_text(face = "bold"),
+        plot.caption = element_text(colour = "grey40", hjust = 0),
+        panel.grid.major.y = element_blank())
+graphique
+```
+**Observations** :
+
+Ce graphique nous permet de constater qu'en comparant les pays ayant les taux de vote pour l'extrême-droite les plus élevés avec ceux dont le taux de vote en faveur de partis d'extrême-droite est dans la moyenne européenne, le niveau d'attachement émotionel n'est pas particulièrement plus élevé dans les pays qui votent le plus à l'extrême-droite. 
+
+Effectivement, même si la majorité des pays qui votent le plus pour l'extrême-droite sont dans le haut du classement, leur réponse moyenne à la question de l'attachement émotionnel à la nation de se détache pas du reste du groupe de manière significative. De surcroît, certains pays comme l'Autriche ou la Croatie, dans lesquels l'extrême-droite a obtenue des résultats moyens aux élections, obtiennent un score plus élevés que des pays classés dans le top 5 européen des pays ayant le plus voté pour l'extrême-droite. Aussi, il est intéressant de noter que la majorité des pays listés partagent un score assez similaire sur la question de l'attachement émotionnel.
+
+À la lumière de ces observations, nous pouvons conclure que l'hypothèse selon laquelle « Les pays dans lesquels l’attachement émotionel à la nation est le plus fort votent plus pour l’extrême droite » est partiellement confirmée. Ils votent effectivement plus en majorité pour l'extrême-droite, mais leur niveau moyen d'attachement émotionnel à la nation de leur population ne se démarque pas de manière frappante du reste des pays.
+
+**Rôle de Claude** :
+
+Plus précisément, Claude a joué le rôle de programmeur dans ce projet. Après avoir trouvé les jeux de données, Claude nous a aidé à améliorer et perfectionner la stratégie empirique. Nous lui avons ensuite fourni les informations nécéssaires afin qu'il produise un code accessible et clairement indiqué. Considérant notre statut de débutant en programmation R, nous avons délégué cette tâche dans le but d'économiser du temps, mais aussi de s'assurer que le code allait être le plus optimal possible dans l'atteinte de nos obectifs.
+
+L'accessibilité du code rédigé par Cladue, notamment en raison de son utilisation de la tidyverse, nous a permis de le valider ligne par ligne et de s'assurer qu'il répondait réellement à la tâche que nous souhaitions accomplir. Cela nous a aussi permis d'apporter simplement des modifications afin de corriger le code aux endroits qui le nécessitaient.
+
+# 4. Discussion
+
+## 4.1 Limites
+
+Ce projet de recherche présente certaines limites.
+
+Premièrement, l'analyse que nous avons fait, notamment en raison des données qqui étaient disponibles, permet seulement d'observer une tendance générale. Plus précisément, l'attachement émotionnel au pays a été mesuré au sein d'un échantillon aléatoire dans l'ensemble de la population. Cette limite des données ne permet donc pas de mesurer l'attachement émotionnel au pays spécifiquement chez les électeurs d'extrême-droite. Si de telles données seraient disponibles et que nous les aurions utilisées, nous aurions pu répondre à la question à savoir si les électeurs d'extrême-droite sont réellement patriotes.
+
+La deuxième limite principale du projet est que, par faute de temps et de moyens, nous n'avons pas contrôler les autres variables qui pourraient expliquer l'attachement émotionnel à la nation. Suivant cette limite, ce projet de recherhe ne nous permet pas d'assumer que l'attachement émotionnel à la nation et le vote pour l'extrême-droite sont directement causalement liés. En effet, l'attachement émotionnel au pays pourrait s'expliquer par d'autres facteurs comme la culture, l'histoire, le contexte géographique, etc.
+
+## 4.2 Justification du choix des outils
+
+- **Accessibilité** : Les principaux éléments qui constituent ce travail et ceux qui ont permis de le construire ont été sélectionnés en grande partie en raison de leur accessibilité. Des outils comme Positron, Zotero, Google Scholar, la Tidyverse ou encore R sont des outils gratuits et faciles d'utilisation pour un chercheur débutant. La plus grande accessibilité est celle des données avec lesquelles nous avons travaillé, qui sont totalement gratuites, tant pour la consultation que pour le téléchrgement et sont facilement accessibles sur le Web. Mis à part Claude, Consensus est fourni par l'Université et pourrait donc être considéré comme accessible. En plus de la gratuité même de ces outils, un autre aspect important de l'accessibilité était celui de l'accessibilité à la formation et aux informations en cas de problème avec l'outil. 
+
+- **Communauté** : Pour répondre au problème présenté à la fin du dernier point, l'existence d'une grande communauté d'utilisateurs de l'outil. Pour la plupart des outils, notamment ceux en libre accès comme Zotero, Positron ou la Tidyverse, une grande communauté d'utilisateurs existe et est présente pour aider à surmonter certaines difficultés. Même pour la rédaction du travail, il existe une grande communauté d'utilisateurs de R Markdown, ce qui a aidé lorsque nous avons rencontré certaines difficultés, comme pour l'intégration du code R dans le fichier. Pour les autres outils, si nous ne trouvions pas de solution dans la communauté, Claude a été d'une grande aide.
+
+- **Popularité dans le champ** : La totalité des outils utilisés pour faire ce court projet de recherche avaient été présentés dans le cours pendant la session. Une attention particulière a donc été apportée à sélectionner des outils populaires dans le champ et déjà utilisés pour répondre à des questions en science politique.
+
+- **Compatibilité** : Sans nécéssairement connaître l'étandue de la compatibilité de chaque outil, ils ont néanmoins été sélectionnés dans un objectif d'efficacité et de simplicité pour réaliser ce projet de recherche. Suivant cet objectif, les outils sont tous compatibles les uns envers autres. Il en a été de même pour les jeux de données qui devaient être enregistrés dans des formats compatible afin de faciliter leur croisement dans notre code.
+
+- **Transparence et réplicabilité** : Mis à part pour les deux outils payants utilisés, qui permettent de facto une transparence moins élevée, l'ensemble des outils utilisés permettent une transparence et une réplicabilité presque parfaite. Les données utilisées sont disponibles gratuitement pour toutes et tous, la bibliographie est composées d'articles relativement accessible à tout étudiant universitaire. De surcroît, l'ensemble du code utilisé dans le projet, en plus des jeux de données et du document textuel du travail sont disponibles gratuitement et clairement indiqués sur un dépôt Git Hub.
+
+- **Flexibilité** : Les outils utilisés sont complets et versatiles, ce qui a permis de trouver des solutions internes aux problèmes rencontrés, comme des bugs dans le code, sans sortir de notre écosystème d'outils. Cette autonomie et flexibilité permet notamment de réduire le nombre d'outils utilisés dans le travail et de maximiser la réplicabilité du protocole.
+
+# Bibliographie
+
+
+
